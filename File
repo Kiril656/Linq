@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+
+namespace _04._02._2026
+{
+    public class Student
+    {
+        private string name;
+        private int age;
+        private string school;
+
+
+        public Student(string name, int age, string school)
+        {
+            this.name=name;
+            this.аge=age;
+            this.school=school;
+        }
+
+
+        public string Name { get => name; set => name = value; }
+        public int Age { get => age; set => age = value; }
+        public string School { get => school; set => school = value; }
+    }
+}
+================
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace _04._02._2026
+{
+    public class School
+    {
+        private string schoolName;
+        private int numberOfStudents;
+        private int location;
+        private List students;
+
+        public School(string schoolName, int numberOfStudents, int location, List students)
+        {
+            this.schoolName = schoolName;
+            this.numberOfStudents = numberOfStudents;
+            this.location = location;
+            this.students = students;
+        }
+
+        public string SchoolName { get => schoolName; set => schoolName = value; }
+        public int NumberOfStudents { get => numberOfStudents; set => numberOfStudents = value; }
+        public int Location { get => location; set => location = value; }
+        public List Students { get => students; set => students = value; }
+    }
+}
+
+
+
+==============
+
+namespace _04._02._2026
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List students = new List()
+            {
+                new ("Yavor", 17, "Popov"),
+                new ("Stefan", 16, "Popov"),
+                new ("Pesho", 18, "30 su"),
+                new ("Viki", 18, "30 su")
+            };
+            List schools = new List()
+            {
+                new ("Popov", 780, 217, new List {students[0], students[1]}),
+                new ("30 su", 860, 825, new List {students[2], students[3]}),
+
+            };
+
+            var student = from st in students
+                          join sch in schools
+                          on st.School equals sch.SchoolName
+                          select new { NAME = st.Name, LOCATION = sch.Location };
+
+            foreach (var item in student)
+            {
+                Console.WriteLine($"Name:{item.NAME}, Location:{item.LOCATION}");
+            }
+        }
+    }
+}
+
+
